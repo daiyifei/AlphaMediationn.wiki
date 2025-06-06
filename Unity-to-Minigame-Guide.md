@@ -52,7 +52,7 @@ public class WeChatLogin : MonoBehaviour
 Server side:
 
 ```
-GET https://api.weixin.qq.com/sns/oauth2/access_token?appid=APPID&secret=SECRET&code=CODE&grant_type=authorization_code
+GET https://api.weixin.qq.com/sns/jscode2session?appid=APPID&secret=SECRET&js_code=CODE&grant_type=authorization_code
 ```
 
 Response sample:
@@ -61,8 +61,6 @@ Response sample:
 {
   "openid": "unique user id in minigame",
   "session_key": "used for decrypt userdata(not required)",
-  "unionid": "unique user id across Android and minigame(not required)",
-  "errcode": 0,
-  "errmsg": "ok"
+  "unionid": "unique user id across Android and minigame(not required)"
 }
 ```
