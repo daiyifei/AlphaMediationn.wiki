@@ -79,7 +79,7 @@ private void Share()
     WX.ShareAppMessage(new ShareAppMessageOption() {
       title = "xxx invite you to the game",
       imageUrl = "https://mmocgame.qpic.cn/wechatgame/6ibArOkBiaWXxl95XSKw393fPqr6z175iaqGz2sffGf6ARM6oa41UvNjIpa1LzL7Tre/0",
-      query = "roomid=xxx&userid=xxxx&openid=xxx"
+      query = "roomid=xxx&userid=xxxx"
     });
 }
 ```
@@ -100,3 +100,16 @@ WX.InitSDK((res) =>
 });
 
 ```
+
+Options sample:
+```json
+{
+  "query": "launch options in object e.g. {"roomid": "xxx", "userid": "xxx"}",
+  "referrerInfo": {
+    "appId": "source appId of miniprogam",
+    "extraData": ""
+  }
+}
+
+```
+
