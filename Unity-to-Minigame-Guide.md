@@ -104,9 +104,12 @@ WX.InitSDK((res) =>
 Options sample:
 ```json
 {
-  "query": "launch options in object e.g. {"roomid": "xxx", "userid": "xxx"}",
+  "query": {
+    "roomid": "xxx", 
+    "userid": "xxx"
+  },
   "referrerInfo": {
-    "appId": "source appId of miniprogam",
+    "appId": "",
     "extraData": ""
   }
 }
