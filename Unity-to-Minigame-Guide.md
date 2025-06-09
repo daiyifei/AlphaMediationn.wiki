@@ -93,7 +93,7 @@ using WeChatWASM;
 WX.InitSDK((res) =>
 {
     Debug.Log("WX SDK init success");
-    var options = WX.GetLaunchOptionsSync();
+    var options = WX.GetEnterOptionsSync();
     WX.ShowModal(
         new ShowModalOption() { content = "Access Success, Result: " + JsonMapper.ToJson(options) }
     );
