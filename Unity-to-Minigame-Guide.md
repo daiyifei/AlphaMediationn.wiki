@@ -1,3 +1,5 @@
+# Wechat login integration
+
 ## Step 1. Install SDK
 
 Unity -> Window -> Package Manager -> Add package from git URL...
@@ -63,4 +65,38 @@ Response sample:
   "session_key": "used for decrypt userdata(not required)",
   "unionid": "unique user id across Android and minigame(not required)"
 }
+```
+
+# Game invition
+
+## Step 1. Share game with match info
+
+```cs
+using WeChatWASM;
+
+private void Share()
+{
+    WX.ShareAppMessage(new ShareAppMessageOption() {
+      title = "xxx invite you to the game",
+      imageUrl = "https://mmocgame.qpic.cn/wechatgame/6ibArOkBiaWXxl95XSKw393fPqr6z175iaqGz2sffGf6ARM6oa41UvNjIpa1LzL7Tre/0",
+      query = "roomid=xxx&userid=xxxx&openid=xxx"
+    });
+}
+```
+
+## Step 2. Open game with match info
+
+```cs
+using LitJson;
+using WeChatWASM;
+
+WX.InitSDK((res) =>
+{
+    Debug.Log("WX SDK init success");
+    var options = WX.GetLaunchOptionsSync();
+    WX.ShowModal(
+        new ShowModalOption() { content = "Access Success, Result: " + JsonMapper.ToJson(options) }
+    );
+});
+
 ```
